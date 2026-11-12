@@ -1,0 +1,8 @@
+{
+  "name": "UDC project market (test)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r udc-project-market/requirements.txt",
+  "postAttachCommand": "cd udc-project-market && UDC_ADMINS=organiser UDC_ADMIN_PASSWORD=test-only UDC_DB=/tmp/udc_market.sqlite flask --app app run --host 0.0.0.0 --port 5000",
+  "forwardPorts": [5000],
+  "portsAttributes": { "5000": { "label": "UDC market", "onAutoForward": "openBrowser" } }
+}
