@@ -1,8 +1,8 @@
-# UDC group project market (v12: pseudonyms)
+# UDC group project market (v13: pseudonyms, Game A live, betting)
 
 A small Flask app for Understanding Digital Capitalism (Weeks 3 to 5). Students' firm choices come from the Microsoft Form; project teams then bid for firms in a sealed-bid auction run by the course organiser (the "operator"). Everything runs without Claude: the allocation and auction are plain Python.
 
-**What is new in v12.** Students sign in with the **pseudonym** they chose in the Microsoft Form and a **PIN** (4 to 8 digits) they set the first time they sign in. The app holds no real names or email addresses, so it does not need the University's sign-in. In class, everyone says which pseudonym is theirs. The organiser keeps the link between names and pseudonyms in the Forms export (and the offline allocation spreadsheet), not in the app.
+**What is new in v13.** The live auction can run **Game A** (one firm per sale: sealed bids, falling clock or lottery tickets, with every rule from the market lab) or **Game B** (several firms per round, secret boost), chosen on the Admin page for each run, with a live **betting market** for Game A. **From v12:** Students sign in with the **pseudonym** they chose in the Microsoft Form and a **PIN** (4 to 8 digits) they set the first time they sign in. The app holds no real names or email addresses, so it does not need the University's sign-in. In class, everyone says which pseudonym is theirs. The organiser keeps the link between names and pseudonyms in the Forms export (and the offline allocation spreadsheet), not in the app.
 
 ## Try it in a browser (GitHub Codespaces)
 
@@ -11,7 +11,9 @@ A small Flask app for Understanding Digital Capitalism (Weeks 3 to 5). Students'
 3. Sign in as the organiser: pseudonym `organiser`, password `test-only` (test settings only; set your own for real use).
 4. On **Admin**, under **0. Import the Microsoft Form**, upload `sample_forms_export_TEST_DATA.xlsx` (28 made-up students; Falcon and Otter formed a group in advance). Or use **Add 29 demo students** (pseudonyms Student01 to Student29).
 5. Open a private window and sign in as a student, e.g. `Falcon`: the first time, choose a PIN and type it twice.
-6. As the organiser: **Run allocation**, **Open the next round**, **Add demo bids**; as Falcon: **Bid**; as the organiser: **Close and resolve**. Check **Results**.
+6. As the organiser: **Run allocation**. Game A is the default: under **3A**, press **Fix the firms on offer** (this opens betting), then for each sale **Open the next sale**, **Add demo bids (testing)** and **Close and resolve this sale**. As Falcon, try **Bid** and **Betting** in between. Check **Results**.
+   - Falling clock: set Format to Falling clock and save, open a sale, open Falcon's **Bid** page in another window, press **Start the clock**, and press **Stop** on Falcon's page.
+   - Game B: choose it under **Which game runs the auction?** and use the controls under **3. Auction**.
 7. The two standalone practice games are at `/game-a` (Game A, the market lab: one firm per round) and `/game-b` (Game B: several firms per round). Signed-in students also have **Practise**, which uses their team's points and blocked firms.
 
 The port is private by default: only you, signed in to GitHub, can open it. Stop the codespace when you have finished (Codespaces menu > Stop) so it does not use your free hours.
@@ -22,6 +24,7 @@ The port is private by default: only you, signed in to GitHub, can open it. Stop
 |---|---|
 | `app.py` | The web app: pseudonym and PIN sign-in, Forms import, student pages, admin page, SQLite storage. |
 | `allocate.py` | Allocation. Week 3 case groups and project teams. Reads the Microsoft Forms export (now including the pseudonym). Offline: `python3 allocate.py export.xlsx out.xlsx` gives the organiser's copy, with each real name followed by its pseudonym. |
+| `game_a.py` | Game A rules for the live app (sales, prices, ties, rent, falling clock, lottery, betting maths). Plain Python, no web code. |
 | `auction.py` | One auction round. Also works on its own: `python3 auction.py STATE.xlsx BIDS.xlsx OUT.xlsx [--price second\|first] [--rent 10] [--final]` or `--demo out.xlsx`. |
 | `practice.html` | The practice market served at `/practice` with the team's own points and Week 3 exclusions. |
 | `games/` | The two standalone games: `market_lab_game_A.html` (served at `/game-a`) and `practice_market_game_B.html` (served at `/game-b`). Single-player, nothing saved. |
@@ -54,9 +57,24 @@ Open http://127.0.0.1:5000 and sign in as `organiser`.
 - After 8 wrong PINs a pseudonym is locked. **Admin > Reset a forgotten PIN** clears it, and the student sets a new PIN at their next sign-in.
 - Importing again updates choices and keeps PINs and teams.
 
+## Game A in the live app
+
+- **Settings** (Admin, "Which game runs the auction?"): format (sealed bids, falling clock, lottery tickets), price rule (second price, pay your bid, all-pay), tie rule (fastest, void, most rent, most aligned, most points, re-offer higher, random), bid cap, bid steps, minimum bid, minimum price from survey demand, alignment weighting, rent per sale and how it rises, the most rent a team pays, firms on offer, order of sale, the worth of leftover points (for the score), Week 3 blocking, and the falling clock's starting price and speed. They match the market lab (`/game-a`). Change them between runs; the current sale uses the settings in force when it closes.
+- **Team values** come from each team's members' rankings in the form (1st choice 7 points ... 7th 1; the favourite is worth 100). Each team sees its own value for the firm on sale.
+- **A run**: **Fix the firms on offer** (most wanted N from the form; fixes the order of sale and opens betting) > for each sale **Open the next sale** > teams bid or pass on their Bid page (last save counts) > **Close and resolve this sale**. Every team without a firm, apart from the winner, pays rent each sale. When every team has a firm, or the firms run out, teams still without one get a leftover firm by lot and bets are settled.
+- **Falling clock**: open the sale, let teams open their Bid page, press **Start the clock**. The price falls by one step every few seconds (settings) down to the minimum; the first team to press **Stop** buys at that price and the sale closes by itself. If nobody stops it, **Close and resolve** leaves the firm unsold.
+- **Start fresh auction** (section 3) works for both games: points reset, teams kept, the run archived. Label practice runs.
+
+## Betting (Game A)
+
+- Each student has betting tokens (default 100, kept from run to run) and bets on four questions before sale 1: which firm sells for the highest price, which attracts the most bids, how many sales the auction takes, and how many points the operator collects.
+- Two systems (Admin): **pooled** (winners share the pot after the operator's cut; if nobody backed the answer, stakes come back after the cut) or **live prices** (an automated market maker, liquidity 25, like Polymarket: each winning share pays 1 token).
+- Betting closes when sale 1 opens and is settled when the auction ends. Starting a fresh run before the end returns open bets in full. The **Betting** page shows the odds, each student's bets and a leaderboard by pseudonym.
+- Unlike the lab, there are no simulated bettors: only the class.
+
 ## Data held
 
-Pseudonym, programme, credit or class only, in the room or online, seven firm choices, two roles, an optional firm to avoid, optional notes, team code, links to group partners (by pseudonym), a hashed PIN, and the team bids. No real names, emails or marks. Delete the SQLite file at the end of the course.
+Pseudonym, programme, credit or class only, in the room or online, seven firm choices, two roles, an optional firm to avoid, optional notes, team code, links to group partners (by pseudonym), a hashed PIN, the team bids, and betting tokens and bets. No real names, emails or marks. Delete the SQLite file at the end of the course.
 
 ## The process
 
