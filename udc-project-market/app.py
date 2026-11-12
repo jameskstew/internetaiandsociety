@@ -121,7 +121,7 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 .box{border-left:4px solid var(--amber);padding:6px 12px;margin:12px 0;background:var(--soft)}.scroll{overflow-x:auto}
 </style></head><body><header><strong>{{course}}: group project market</strong><br>
 <a href="{{url_for('home')}}">Home</a><a href="{{url_for('signup')}}">My choices</a><a href="{{url_for('team')}}">My team</a>
-<a href="{{url_for('practice')}}">Practise</a><a href="{{url_for('bid')}}">Bid</a><a href="{{url_for('results')}}">Results</a>{% if admin %}<a href="{{url_for('admin')}}">Admin</a>{% endif %}
+<a href="{{url_for('practice')}}">Practise</a><a href="{{url_for('game_a')}}">Game A</a><a href="{{url_for('game_b')}}">Game B</a><a href="{{url_for('bid')}}">Bid</a><a href="{{url_for('results')}}">Results</a>{% if admin %}<a href="{{url_for('admin')}}">Admin</a>{% endif %}
 {% if user %}<span class=muted>Signed in as {{user}} · <a href="{{url_for('logout')}}">Sign out</a></span>{% endif %}</header><main>
 {% for m in get_flashed_messages() %}<div class=flash>{{m}}</div>{% endfor %}{{body|safe}}</main></body></html>"""
 
@@ -614,10 +614,14 @@ def demo_bids():
         db().execute('insert or replace into bids values(?,?,?,?,?,?)', (rnd, tm, json.dumps({str(k): v for k, v in b['bids'].items()}), b['boost'], 'demo', ''))
     db().commit()
 
-@app.route('/lab')
-def lab():
+@app.route('/game-a')
+def game_a():
     """Game A, the market lab (one firm per round): a standalone page, nothing saved."""
     return send_file(os.path.join(APP_DIR, 'games', 'market_lab_game_A.html'))
+
+@app.route('/lab')
+def lab():
+    return redirect(url_for('game_a'))
 
 @app.route('/game-b')
 def game_b():

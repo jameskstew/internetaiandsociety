@@ -12,7 +12,7 @@ A small Flask app for Understanding Digital Capitalism (Weeks 3 to 5). Students'
 4. On **Admin**, under **0. Import the Microsoft Form**, upload `sample_forms_export_TEST_DATA.xlsx` (28 made-up students; Falcon and Otter formed a group in advance). Or use **Add 29 demo students** (pseudonyms Student01 to Student29).
 5. Open a private window and sign in as a student, e.g. `Falcon`: the first time, choose a PIN and type it twice.
 6. As the organiser: **Run allocation**, **Open the next round**, **Add demo bids**; as Falcon: **Bid**; as the organiser: **Close and resolve**. Check **Results**.
-7. The two standalone practice games are at `/lab` (Game A, the market lab: one firm per round) and `/game-b` (Game B: several firms per round). Signed-in students also have **Practise**, which uses their team's points and blocked firms.
+7. The two standalone practice games are at `/game-a` (Game A, the market lab: one firm per round) and `/game-b` (Game B: several firms per round). Signed-in students also have **Practise**, which uses their team's points and blocked firms.
 
 The port is private by default: only you, signed in to GitHub, can open it. Stop the codespace when you have finished (Codespaces menu > Stop) so it does not use your free hours.
 
@@ -24,7 +24,7 @@ The port is private by default: only you, signed in to GitHub, can open it. Stop
 | `allocate.py` | Allocation. Week 3 case groups and project teams. Reads the Microsoft Forms export (now including the pseudonym). Offline: `python3 allocate.py export.xlsx out.xlsx` gives the organiser's copy, with each real name followed by its pseudonym. |
 | `auction.py` | One auction round. Also works on its own: `python3 auction.py STATE.xlsx BIDS.xlsx OUT.xlsx [--price second\|first] [--rent 10] [--final]` or `--demo out.xlsx`. |
 | `practice.html` | The practice market served at `/practice` with the team's own points and Week 3 exclusions. |
-| `games/` | The two standalone games: `market_lab_game_A.html` (served at `/lab`) and `practice_market_game_B.html` (served at `/game-b`). Single-player, nothing saved. |
+| `games/` | The two standalone games: `market_lab_game_A.html` (served at `/game-a`) and `practice_market_game_B.html` (served at `/game-b`). Single-player, nothing saved. |
 | `rules_for_AI.md` | The complete rules in one Markdown file, for students to paste into an AI chatbot. |
 | `sample_forms_export_TEST_DATA.xlsx` | Made-up Forms export for testing the import. |
 | `tests_smoke.py` | End-to-end test: `python3 tests_smoke.py "$PWD"`. |

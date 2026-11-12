@@ -37,7 +37,7 @@ c.get('/logout'); assert 'Wrong PIN' in login('falcon', '0000')
 assert 'Signed in as Falcon' in login('Falcon', '4321')
 print('PIN flow: ok')
 login('Otter', '1111', '1111')
-for u in ['/', '/signup', '/team', '/practice', '/results', '/lab', '/game-b']: assert c.get(u).status_code == 200, u
+for u in ['/', '/signup', '/team', '/practice', '/results', '/game-a', '/game-b']: assert c.get(u).status_code == 200, u
 c.get('/logout'); login('organiser', 'secret-pass')
 r = c.post('/admin', data={'act': 'allocate'}, follow_redirects=True).data.decode(); print([l.strip() for l in r.split('\n') if 'Allocated' in l][:1])
 with M.app.app_context():
