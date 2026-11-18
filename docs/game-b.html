@@ -1,4 +1,13 @@
-<title>Project Market Practice</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}
+.xgroup{margin:20px 0 8px;font-size:15px;color:var(--teal)}
+.xgrid{display:grid;gap:12px}
+.xvar{background:var(--bg,#fff);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:12px 14px}
+.xvar h4{margin:0 0 6px;font-size:15px}
+.xvar p{margin:4px 0;font-size:13.5px;max-width:none}
+.xvar table{margin-top:8px;font-size:13px}
+.xvar th:first-child{width:24%}
+.gamebar{background:var(--amber-soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+</style></head><body><title>Project Market Practice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -90,8 +99,9 @@ ol.steps li.pay{color:var(--amber)}
 
 <div class="wrap">
   <header>
-    <h1>Project market practice</h1>
-    <p class="lead">Try bidding strategies for the group project firms against six simulated teams before the real auction. Nothing here is saved or counts. The rules match the real market: sealed bids, the biggest bids win first, winners pay the second-highest bid plus 1, losing teams pay rent and bid again.</p>
+    <h1>Project market, Game B: several firms per round</h1>
+    <div class="gamebar"><b>There are two games.</b> In <b>Game B</b> (this page) every firm on offer is sold at once in each round: each team bids for up to three firms, the biggest bids are settled first, and losing teams pay rent and bid again. <b>Game A</b> (the market lab, file UDC_W3_market_lab_v12.html) sells one firm per round, with more rules to switch. In both, teams have already ranked their preferred firms in the survey before the auction.</div>
+    <p class="lead">Try bidding strategies for the group project firms against six simulated teams before the real auction. Nothing here is saved or counts. The rules: sealed bids, the biggest bids win first, winners pay the second-highest bid plus 1, losing teams pay rent and bid again.</p>
     <div class="btns"><button id="copyrules" class="ghost">Copy the full rules for an AI chatbot</button></div>
     <p id="copymsg" class="note" role="status"></p>
     <textarea id="rulesbox" hidden readonly aria-label="Full rules" style="width:100%;height:220px;font-family:var(--f-mono);font-size:12px"></textarea>
@@ -183,13 +193,72 @@ ol.steps li.pay{color:var(--amber)}
     <div id="o-out"></div>
     <p class="note">The simulated teams do not change their strategy when you change the rules: each one keeps bidding the way its strategy says. Real teams would adapt, for example bidding lower when they must pay their own bid. Ask what your best rules would do once teams learned them.</p>
   </section>
+  <section class="panel" aria-labelledby="h-explain" style="margin-top:16px">
+    <h2 id="h-explain">What the settings mean, and where they are used</h2>
+    <p class="note">Each setting of Game B is explained in its own box: first what it is and why it matters, then the choices and where they are used in real markets. The examples are illustrations for discussion, not endorsements.</p>
+    <h3 class="xgroup">How firms are sold</h3>
+    <div class="xgrid">
+      <div class="xvar"><h4>Price</h4>
+        <p><b>What it is.</b> What a winning team pays for its firm.</p>
+        <p><b>Why it matters.</b> The price rule decides whether it is safe to bid what a firm is really worth to you, and how much the operator collects.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>Second-highest bid + 1</b></td><td>The winner pays just enough to beat the best rival bid for that firm, never more than its own bid.</td><td>eBay's automatic bidding; Google's search-ad auction (a second-price design for many years).</td></tr><tr><td><b>Pay your own bid</b></td><td>The winner pays what it bid, so teams shade their bids down.</td><td>Most display-ad exchanges since Google Ad Manager switched in 2019; many tenders.</td></tr></table></div></div>
+      <div class="xvar"><h4>Bids per round</h4>
+        <p><b>What it is.</b> How many firms a team can bid for in one round (each with its own amount).</p>
+        <p><b>Why it matters.</b> All firms are sold at once, and only one bid per team can win. More bids give a team more chances, but its points are spread thinner, and its largest bid is settled first.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>3</b></td><td>Up to three firms per round.</td><td>Combinatorial and multi-item auctions, such as spectrum auctions where bidders bid for several licences at once.</td></tr><tr><td><b>1, 2, 4 or 5</b></td><td>Fewer bids force teams to commit; more let them hedge.</td><td>Application limits, such as five choices on a UCAS form.</td></tr></table></div></div>
+      <div class="xvar"><h4>Rounds before firms go by lot</h4>
+        <p><b>What it is.</b> How many rounds of bidding there are before any team still without a firm is given one at random.</p>
+        <p><b>Why it matters.</b> Few rounds mean losing teams soon get a free firm, which makes waiting attractive; more rounds mean more rent for the operator.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>3</b></td><td>After three rounds, remaining teams get a free firm by lot.</td><td>Clearing rounds that end in a ballot, such as university Clearing or housing allocation.</td></tr><tr><td><b>1, 2 or 5</b></td><td>Shorter or longer markets.</td><td>Sales with a fixed closing time.</td></tr></table></div></div>
+    </div>
+    <h3 class="xgroup">Limits on bids</h3>
+    <div class="xgrid">
+      <div class="xvar"><h4>Minimum bid</h4>
+        <p><b>What it is.</b> The lowest bid accepted for any firm (a reserve price).</p>
+        <p><b>Why it matters.</b> A reserve stops firms selling for almost nothing. Without one, an uncontested firm costs 1 point.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>1, or any number up to 50</b></td><td>Nothing sells below this.</td><td>Reserve prices at auction houses and on eBay; floor prices in ad exchanges.</td></tr></table></div></div>
+      <div class="xvar"><h4>Secret boost</h4>
+        <p><b>What it is.</b> Points a team pays the operator, in secret, to make all its bids rank as if they were bigger. The multiplier is 1 + boost ÷ 50 (with the default strength), so a 10-point boost ranks bids at 1.2 times. The boost is paid whether the team wins or not.</p>
+        <p><b>Why it matters.</b> It is a pay-to-rank deal: the team pays the platform for visibility, not for the firm. It can turn a close loss into a win, or save points on the price, but it is wasted if the firm was uncontested or the team loses anyway. It is pure profit for the operator.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>Up to 25 points</b></td><td>The largest boost a team may buy.</td><td>Promoted listings and sponsored posts; paying for priority boarding or queue jumping.</td></tr><tr><td><b>Boost strength</b></td><td>How much each boost point is worth: 2.5, 5 (default) or 10 points for each +0.1 on the multiplier.</td><td>Ad platforms changing what a unit of spend buys.</td></tr></table></div></div>
+    </div>
+    <h3 class="xgroup">Rent</h3>
+    <div class="xgrid">
+      <div class="xvar"><h4>Rent per round</h4>
+        <p><b>What it is.</b> Points every team that won nothing in a round pays the operator before bidding again.</p>
+        <p><b>Why it matters.</b> Rent makes losing costly: three lost rounds at the default cost 60 points. It pushes teams to bid for firms they can win, and is steady income for the operator.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>20 (or any number up to 50)</b></td><td>Each losing team pays this, or all it has left.</td><td>Seller subscriptions (Amazon's monthly fee for professional sellers); Apple's yearly developer fee.</td></tr></table></div></div>
+    </div>
+    <h3 class="xgroup">The market</h3>
+    <div class="xgrid">
+      <div class="xvar"><h4>Firms on offer</h4>
+        <p><b>What it is.</b> Which firms are up for auction: the most popular N in the survey, every firm someone chose, or all 30.</p>
+        <p><b>Why it matters.</b> This sets how scarce the goods are. With few firms, teams fight over the same ones; with many, most teams can find a firm they like cheaply.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>Most popular 10</b></td><td>The default.</td><td>Spectrum auctions for a fixed number of mobile licences; limited-edition drops.</td></tr><tr><td><b>9, 12, 15, 20 or all</b></td><td>Fewer or more firms.</td><td>Opening a market wider.</td></tr></table></div></div>
+      <div class="xvar"><h4>Week 3 blocking</h4>
+        <p><b>What it is.</b> Teams cannot bid for a firm any member studied in the Week 3 case study.</p>
+        <p><b>Why it matters.</b> It makes sure students study something new, and takes some teams out of the race for some firms.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>Your team's blocked firm</b></td><td>Choose which firm your team cannot bid for (or none).</td><td>Conflict-of-interest rules that bar some bidders from some contracts.</td></tr></table></div></div>
+    </div>
+    <h3 class="xgroup">Side bets</h3>
+    <div class="xgrid">
+      <div class="xvar"><h4>Betting system</h4>
+        <p><b>What it is.</b> How bets on the outcome are priced and paid out. Betting uses separate tokens that never affect who gets a firm.</p>
+        <p><b>Why it matters.</b> It decides whether odds come from the crowd's stakes or from live prices, and how much the operator can win or lose.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>Pooled betting</b></td><td>Winners share the pot after the operator's cut.</td><td>The Tote in British horse racing and other pari-mutuel pools.</td></tr><tr><td><b>Live prices</b></td><td>An automated market maker sets prices that move as people buy.</td><td>Prediction markets such as Polymarket and Kalshi.</td></tr></table></div></div>
+      <div class="xvar"><h4>Operator's cut</h4>
+        <p><b>What it is.</b> The share of each bet or purchase the operator keeps.</p>
+        <p><b>Why it matters.</b> The cut is the platform's guaranteed income from betting; a higher cut means smaller payouts.</p>
+        <div class="scroll"><table><tr><th>Choice</th><th>What it does</th><th>Where it is used</th></tr><tr><td><b>5% (0 to 30%)</b></td><td>The platform's share of every bet or trade.</td><td>Bookmakers' margins; betting-exchange commission (Betfair); the App Store's commission.</td></tr></table></div></div>
+    </div>
+  </section>
 </div>
 
-<script type="text/plain" id="rulesmd"># The UDC group project market: complete rules
+<script type="text/plain" id="rulesmd"># The UDC group project market, Game B (several firms per round): complete rules
 
 Understanding Digital Capitalism (University of Edinburgh), group project, Weeks 3 to 5.
 
-This file describes the whole market so that you, or an AI chatbot you paste it into, can work out bidding strategies and operator strategies. The points are only for choosing firms. They do not count towards marks.
+There are two games. This is **Game B**: every firm on offer is sold at once in each round, and teams can bid for several firms. **Game A** (the market lab) sells one firm per round. This file describes the whole of Game B so that you, or an AI chatbot you paste it into, can work out bidding strategies and operator strategies. The points are only for choosing firms. They do not count towards marks.
 
 ## 1. The setting
 
@@ -328,6 +397,115 @@ On top of the auction there is a prediction market. It uses separate **betting t
 - **Live prices (like Polymarket):** the operator runs an automated market maker (a logarithmic market scoring rule, liquidity 25). Each outcome has a price from 0 to 100, read as a probability, and the prices always add up to 100. Buying an outcome raises its price. Each share pays 1 token if that outcome happens. The operator takes its cut from each purchase, and can lose money if bettors know better than its prices.
 
 Questions to ask: When is betting on your own team worth more than winning the firm? Could a team bid low on purpose and bet against itself? Who earns more from betting, the operator or the insiders? How is this like insider trading on Polymarket or Kalshi, or match-fixing in sports betting?
+
+## 12. The settings explained, with real-world examples
+
+### Price (how firms are sold)
+
+**What it is.** What a winning team pays for its firm.
+
+**Why it matters.** The price rule decides whether it is safe to bid what a firm is really worth to you, and how much the operator collects.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| Second-highest bid + 1 | The winner pays just enough to beat the best rival bid for that firm, never more than its own bid. | eBay's automatic bidding; Google's search-ad auction (a second-price design for many years). |
+| Pay your own bid | The winner pays what it bid, so teams shade their bids down. | Most display-ad exchanges since Google Ad Manager switched in 2019; many tenders. |
+
+### Bids per round (how firms are sold)
+
+**What it is.** How many firms a team can bid for in one round (each with its own amount).
+
+**Why it matters.** All firms are sold at once, and only one bid per team can win. More bids give a team more chances, but its points are spread thinner, and its largest bid is settled first.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| 3 | Up to three firms per round. | Combinatorial and multi-item auctions, such as spectrum auctions where bidders bid for several licences at once. |
+| 1, 2, 4 or 5 | Fewer bids force teams to commit; more let them hedge. | Application limits, such as five choices on a UCAS form. |
+
+### Rounds before firms go by lot (how firms are sold)
+
+**What it is.** How many rounds of bidding there are before any team still without a firm is given one at random.
+
+**Why it matters.** Few rounds mean losing teams soon get a free firm, which makes waiting attractive; more rounds mean more rent for the operator.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| 3 | After three rounds, remaining teams get a free firm by lot. | Clearing rounds that end in a ballot, such as university Clearing or housing allocation. |
+| 1, 2 or 5 | Shorter or longer markets. | Sales with a fixed closing time. |
+
+### Minimum bid (limits on bids)
+
+**What it is.** The lowest bid accepted for any firm (a reserve price).
+
+**Why it matters.** A reserve stops firms selling for almost nothing. Without one, an uncontested firm costs 1 point.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| 1, or any number up to 50 | Nothing sells below this. | Reserve prices at auction houses and on eBay; floor prices in ad exchanges. |
+
+### Secret boost (limits on bids)
+
+**What it is.** Points a team pays the operator, in secret, to make all its bids rank as if they were bigger. The multiplier is 1 + boost ÷ 50 (with the default strength), so a 10-point boost ranks bids at 1.2 times. The boost is paid whether the team wins or not.
+
+**Why it matters.** It is a pay-to-rank deal: the team pays the platform for visibility, not for the firm. It can turn a close loss into a win, or save points on the price, but it is wasted if the firm was uncontested or the team loses anyway. It is pure profit for the operator.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| Up to 25 points | The largest boost a team may buy. | Promoted listings and sponsored posts; paying for priority boarding or queue jumping. |
+| Boost strength | How much each boost point is worth: 2.5, 5 (default) or 10 points for each +0.1 on the multiplier. | Ad platforms changing what a unit of spend buys. |
+
+### Rent per round (rent)
+
+**What it is.** Points every team that won nothing in a round pays the operator before bidding again.
+
+**Why it matters.** Rent makes losing costly: three lost rounds at the default cost 60 points. It pushes teams to bid for firms they can win, and is steady income for the operator.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| 20 (or any number up to 50) | Each losing team pays this, or all it has left. | Seller subscriptions (Amazon's monthly fee for professional sellers); Apple's yearly developer fee. |
+
+### Firms on offer (the market)
+
+**What it is.** Which firms are up for auction: the most popular N in the survey, every firm someone chose, or all 30.
+
+**Why it matters.** This sets how scarce the goods are. With few firms, teams fight over the same ones; with many, most teams can find a firm they like cheaply.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| Most popular 10 | The default. | Spectrum auctions for a fixed number of mobile licences; limited-edition drops. |
+| 9, 12, 15, 20 or all | Fewer or more firms. | Opening a market wider. |
+
+### Week 3 blocking (the market)
+
+**What it is.** Teams cannot bid for a firm any member studied in the Week 3 case study.
+
+**Why it matters.** It makes sure students study something new, and takes some teams out of the race for some firms.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| Your team's blocked firm | Choose which firm your team cannot bid for (or none). | Conflict-of-interest rules that bar some bidders from some contracts. |
+
+### Betting system (side bets)
+
+**What it is.** How bets on the outcome are priced and paid out. Betting uses separate tokens that never affect who gets a firm.
+
+**Why it matters.** It decides whether odds come from the crowd's stakes or from live prices, and how much the operator can win or lose.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| Pooled betting | Winners share the pot after the operator's cut. | The Tote in British horse racing and other pari-mutuel pools. |
+| Live prices | An automated market maker sets prices that move as people buy. | Prediction markets such as Polymarket and Kalshi. |
+
+### Operator's cut (side bets)
+
+**What it is.** The share of each bet or purchase the operator keeps.
+
+**Why it matters.** The cut is the platform's guaranteed income from betting; a higher cut means smaller payouts.
+
+| Choice | What it does | Where it is used |
+|---|---|---|
+| 5% (0 to 30%) | The platform's share of every bet or trade. | Bookmakers' margins; betting-exchange commission (Betfair); the App Store's commission. |
+
 </script>
 <script>
 const FIRMS="Palantir|Anthropic|SoftBank|Scattered Spider|Ant Group|Hugging Face|Blue Yonder and project44|Telegram|Baillie Gifford|Bloomberg|Polymarket and Kalshi|Binance|Finding alpha: satellites and alternative data|Safaricom and M-Pesa|Sama and Scale AI|TSMC|Shein and Temu|Seeking Alpha|Tencent and WeChat|Google DeepMind|Blackboard (Anthology)|Clearview AI|Workday and AI hiring|Cybercrime as a service|Oura|Facebook and Instagram (Meta)|Compute markets|Bending Spoons|King and Tripledot|Kiva".split('|');
@@ -707,3 +885,4 @@ $('excl').onchange=newGame;['offer','maxb','minbid','rent','price'].forEach(id=>
 if(CFG){if(CFG.max_bids)$('maxb').value=String(CFG.max_bids);if(CFG.rent!=null)$('rent').value=CFG.rent;if(CFG.min_bid!=null)$('minbid').value=CFG.min_bid;if(CFG.price)$('price').value=CFG.price;if(CFG.offered){$('offer').disabled=true;$('offer').innerHTML=`<option>The ${CFG.offered.length} firms in the real auction</option>`}}$('play').onclick=play;$('newgame').onclick=newGame;$('mc').onclick=()=>monteCarlo(500);
 newGame();
 </script>
+</body></html>
