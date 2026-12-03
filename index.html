@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluesky Archive — refreshed 3 Dec 2026</title>
+<style>
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #b5482a;
+  --rule: #e3ddd3;
+  --card: #faf7f2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.55;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 32px 40px 80px; }
+h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+h3, h4 { font-family: -apple-system, Helvetica, Arial, sans-serif; }
+.maps-to {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  font-style: italic;
+  margin: 0 0 24px;
+}
+.intro {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.jumplist {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+}
+.jumplist a { color: var(--accent); text-decoration: none; }
+.jumplist a:hover { text-decoration: underline; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  margin: 16px 0 32px;
+}
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+td a { color: var(--accent); text-decoration: none; font-weight: bold; }
+td a:hover { text-decoration: underline; }
+.entry { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.entry:last-child { border-bottom: none; }
+.meta {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.entry-title { font-size: 16.5px; font-weight: bold; margin: 2px 0 4px; }
+.entry-title a { color: var(--text); text-decoration: none; }
+.entry-title a:hover { text-decoration: underline; color: var(--accent); }
+.uni-access { font-size: 12.5px; font-weight: normal; font-style: italic; color: var(--muted); }
+.desc { font-size: 14.5px; color: #333; margin: 0; }
+code {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--card);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+pre {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+}
+pre code { background: none; padding: 0; }
+ul { font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 14.5px; }
+a { color: var(--accent); }
+.topbar {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+}
+.home-link { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: bold; }
+.home-link:hover { text-decoration: underline; }
+.topbar-title { font-size: 13px; color: var(--muted); }
+.footer {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 40px 60px;
+  font-size: 13px;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.index-list {
+  list-style: none;
+  padding: 0;
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+}
+.index-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.index-list a {
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--text);
+}
+.index-list a:hover { color: var(--accent); text-decoration: underline; }
+.toc {
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 8px;
+}
+.toc ol { margin: 8px 0 0; padding-left: 20px; }
+.toc li { padding: 4px 0; }
+.toc a { color: var(--accent); text-decoration: none; font-weight: bold; }
+.toc a:hover { text-decoration: underline; }
+.toc-group + .toc-group { margin-top: 18px; }
+.toc-group h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0;
+}
+.group-divider {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 4px double var(--accent);
+}
+.group-divider h2 { margin-top: 0; }
+.doc-section {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 4px solid var(--accent);
+  scroll-margin-top: 16px;
+}
+.back-to-top {
+  display: inline-block;
+  font-family: -apple-system, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  margin: 24px 0 0;
+}
+.back-to-top:hover { color: var(--accent); text-decoration: underline; }
+@media print {
+  .topbar, .footer { display: none; }
+  .entry { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .doc-section { break-before: page; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>Bluesky Archive — refreshed 3 Dec 2026</h1>
+<p class="jumplist">Note for readers: the articles in these pages have been classified into themes automatically by software, not sorted by hand, so some may appear under an unexpected or less relevant heading.</p>
+<p class="intro">Downloaded Bluesky posts, clustered and curated into topic and publication views. Click a document below.</p>
+<h2>Downloads</h2>
+<ul class="index-list">
+<li><a href="links.csv" download>All links by course theme (spreadsheet, CSV, 3,195 links)</a></li>
+<li><a href="article_index_site.zip" download>The whole index for offline reading (zip)</a></li>
+</ul>
+<h2>Clustered by Course Theme</h2>
+<ul class="index-list">
+<li><a href="01_generative_ai_models_industry_investment_controversy.html">Generative AI: models, industry, investment &amp; controversy (791 articles)</a></li>
+<li><a href="02_algorithms_automation_bias_ai_regulation.html">Algorithms, automation, bias &amp; AI regulation (136 articles)</a></li>
+<li><a href="03_copyright_ip_piracy_ai_training_data_disputes.html">Copyright, IP, piracy &amp; AI training-data disputes (46 articles)</a></li>
+<li><a href="04_platform_economy_big_tech_power_the_attention_economy.html">Platform economy, Big Tech power &amp; the attention economy (355 articles)</a></li>
+<li><a href="05_privacy_surveillance_cybercrime_statecorporate_control.html">Privacy, surveillance, cybercrime &amp; state/corporate control (257 articles)</a></li>
+<li><a href="06_politics_democracy_disinformation_authoritarianism.html">Politics, democracy, disinformation &amp; authoritarianism (121 articles)</a></li>
+<li><a href="07_digital_inclusion_child_safety_online_harms.html">Digital inclusion, child safety &amp; online harms (117 articles)</a></li>
+<li><a href="08_computer_mediated_communication_identity_online_social_life.html">Computer-mediated communication, identity &amp; online social life (24 articles)</a></li>
+<li><a href="09_net_cultures_open_source_hacking_commons_crypto_governance.html">Net cultures: open source, hacking, commons &amp; crypto-governance (42 articles)</a></li>
+<li><a href="10_labour_platform_work_the_future_of_employment.html">Labour, platform work &amp; the future of employment (57 articles)</a></li>
+<li><a href="11_internet_computing_history_infrastructure_regulation.html">Internet &amp; computing history, infrastructure &amp; regulation (147 articles)</a></li>
+<li><a href="12_other_tech_society_news_outside_core_course_themes.html">Other tech &amp; society news (outside core course themes) (1103 articles)</a></li>
+</ul>
+<h2>Specific Topics</h2>
+<ul class="index-list">
+<li><a href="ai_risk_governance_topics.html">AI Risk &amp; Governance</a></li>
+<li><a href="ai_business_models.html">AI Business Models</a></li>
+<li><a href="bigtech_leaders_manifestos.html">Big Tech Leaders&#x27; Manifestos</a></li>
+<li><a href="child_harm_posts.html">Child Harm — Chronological</a></li>
+<li><a href="child_harm_links_by_theme.html">Child Harm — By Theme</a></li>
+<li><a href="china_ai_race_topics.html">US-China AI Race</a></li>
+<li><a href="datacentre_harms_governance.html">Data Centre Harms &amp; Governance</a></li>
+<li><a href="india_posts.html">India Posts</a></li>
+<li><a href="misinfo_polarization_russia_topics.html">Misinfo, Polarization &amp; Russia</a></li>
+<li><a href="topics.html">All Posts by Topic</a></li>
+<li><a href="publications.html">All Posts by Publication</a></li>
+</ul>
+</div>
+</body>
+</html>
